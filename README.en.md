@@ -23,6 +23,14 @@
 - **Live Activities (`NotchEngine`):** Now Playing (with adaptive visualizer & opt-in LRCLIB lyrics), Timer, Calendar (`EventKit`), Downloads monitor, File Tray + AirDrop drag-and-drop, Quick Notes, opt-in RAM-only Clipboard History, and Wi-Fi/Bluetooth/VPN/External Drive alerts.
 - **Privacy First:** No FaceID password-injection risks, no telemetry, no background update polling.
 
+## Credits & Inspiration
+
+**SoftNotch** was created with the assistance of **Antigravity (Google DeepMind)**, inspired by the architectural strengths of these open-source projects:
+
+- **[DynamicNotch](https://github.com/jackson-storm/DynamicNotch)** — `NotchEngine` state queue & Live Activity priorities, `AppContainer` DI with test doubles, compact visual aesthetic, and smooth notch / Dynamic Island capsule geometry.
+- **[NotchDeck](https://github.com/systemAdmin-ai/NotchDeck)** — lightweight AppKit overlay approach, rootless `AppleSMC` reader, `ScreenCaptureKit`-based `HaloBackdrop` concept, charging/alert glows, and signed release pipeline (`SHA256SUMS.txt`, `minisign`, GitHub Attestation).
+- **[mediaremote-adapter](https://github.com/ungive/mediaremote-adapter)** *(BSD-3-Clause)* — system-wide `MediaRemote` Now Playing bridge.
+
 ## Build & Test
 
 ```bash

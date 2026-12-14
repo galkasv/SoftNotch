@@ -110,6 +110,16 @@ open Build/SoftNotch.app
 
 ---
 
+## 🙏 Походження проєкту та подяки
+
+Проєкт **SoftNotch** створено за допомогою **Antigravity (Google DeepMind)** на основі технічного аналізу та найкращих архітектурних ідей таких open-source додатків:
+
+- **[DynamicNotch](https://github.com/jackson-storm/DynamicNotch)** — ідея архітектури `NotchEngine` (черга станів і пріоритети Live Activities), DI-контейнер `AppContainer` із тест-заглушками, компактний вигляд (`Compact`) та плавна геометрія переходу між чілкою і плаваючою капсулою Dynamic Island.
+- **[NotchDeck](https://github.com/systemAdmin-ai/NotchDeck)** — прагматична легковісність AppKit-оверлею, прямий `AppleSMC` читач температури без `root`, концепція `HaloBackdrop` через `ScreenCaptureKit`, анімації зарядки/алертів і пайплайн підписаних релізів (`SHA256SUMS.txt`, `minisign`, GitHub Attestation).
+- **[mediaremote-adapter](https://github.com/ungive/mediaremote-adapter)** *(BSD-3-Clause)* — системна інтеграція з `MediaRemote` для відображення й керування поточним відтворенням медіа.
+
+---
+
 ## 📄 Ліцензії
 
 Код **SoftNotch** поширюється під ліцензією [MIT](LICENSE).
