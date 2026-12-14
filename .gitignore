@@ -1,0 +1,6 @@
+.build/
+Build/
+Dist/
+.DS_Store
+*.xcuserdata
+*.xcworkspace

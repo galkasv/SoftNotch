@@ -1,0 +1,52 @@
+name: Signed Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Privacy & Secret Audit
+        run: python3 scripts/audit_release.py
+
+      - name: Run Unit Tests
+        run: swift test
+
+      - name: Build & Package
+        run: |
+          ./scripts/build.sh
+          ./scripts/package.sh
+
+      - name: Sign SHA256SUMS.txt with minisign (if secret configured)
+        if: ${{ secrets.MINISIGN_SECRET_KEY != '' }}
+        env:
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+        run: |
+          brew install minisign
+          printf '%s\n' "$MINISIGN_SECRET_KEY" > minisign.key
+          chmod 600 minisign.key
+          minisign -S -s minisign.key -m Dist/SHA256SUMS.txt -x Dist/SHA256SUMS.txt.minisig
+          rm -f minisign.key
+
+      - name: Attest Build Provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            Dist/SoftNotch.dmg
+            Dist/SoftNotch.zip
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Dist/*
+          generate_release_notes: true
